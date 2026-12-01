@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+<h2 id="studentName"></h2>
+<p>Grade: <span id="studentGrade"></span></p>
+<body>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+</body>
+<script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZ5CVl6d1vMyD5SZtNPb85lVijHdoS998",
+            authDomain: "lab17-4bb37.firebaseapp.com",
+            projectId: "lab17-4bb37",
+            storageBucket: "lab17-4bb37.firebasestorage.app",
+            messagingSenderId: "819764765212",
+            appId: "1:819764765212:web:2f3751874bb2d08a37b5d9",
+            measurementId: "G-Y3CP37YCXW"
+        };
+
+
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+
+        const db = firebase.firestore();
+
+        auth.onAuthStateChanged(async function(user) {
+
+            if (user === null) {
+        window.location.href = "signin.html";
+        return;
+        }
+        db.collection("users")
+  .doc(user.uid)
+  .update({
+      role: "faculty"
+  })
+  .then(() => {
+      console.log("Role updated!");
+  })
+  .catch(error => {
+      console.log("Access denied:", error.message);
+  });
+        try {
+        const snapshot = await db.collection("students")
+                                 .doc(user.uid)
+                                 .get();
+
+        if (snapshot.exists) {
+            document.getElementById("studentName")
+                .textContent = snapshot.data().name;
+
+            document.getElementById("studentGrade")
+                .textContent = snapshot.data().grade;
+        } else {
+            console.log("Student record not found.");
+        }
+
+        } catch (error) {
+        console.error(error);
+        }
+});
+
+</script></html>
