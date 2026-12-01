@@ -76,10 +76,8 @@
                 console.log("Role:", role);
 
                 if (role === "faculty") {
-                    window.location.href = "lab17.html";
-                } else {
                     window.location.href = "student.html";
-                }
+                } 
             } catch (error) {
                 console.error("Firestore error:", error.code, error.message);
                 message.textContent = "Could not load your profile.";
